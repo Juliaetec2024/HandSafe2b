@@ -1,0 +1,79 @@
+﻿@{
+    ViewBag.Title = "Sobre";
+}
+
+<main aria-labelledby="tituloSobre">
+    <header class="mb-4">
+        <span class="text-primary fw-bold">CONHEÇA O PROJETO</span>
+        <h1 id="tituloSobre" class="mt-2">Sobre o HandSafe</h1>
+
+        <p class="lead text-muted">
+            Uma solução tecnológica voltada à redução de riscos em
+            atividades industriais.
+        </p>
+    </header>
+
+    <section class="bg-white border rounded p-4 mb-4">
+        <h2 class="h4">O projeto</h2>
+
+        <p>
+            O HandSafe é um projeto de conclusão de curso baseado em uma
+            mão robótica controlada por uma luva. A proposta é permitir
+            que determinadas tarefas sejam realizadas com maior distância
+            de áreas ou materiais que possam oferecer riscos ao operador.
+        </p>
+
+        <p class="mb-0">
+            O sistema web organiza informações das empresas responsáveis
+            pela utilização do equipamento e mantém o cadastro original
+            de pessoas utilizado durante o desenvolvimento da atividade.
+        </p>
+    </section>
+
+    <div class="row g-4">
+        <section class="col-md-4">
+            <div class="bg-white border rounded p-4 h-100">
+                <h2 class="h5 text-primary">Objetivo</h2>
+
+                <p class="mb-0">
+                    Auxiliar na prevenção de acidentes e melhorar a
+                    organização das operações realizadas com a mão robótica.
+                </p>
+            </div>
+        </section>
+
+        <section class="col-md-4">
+            <div class="bg-white border rounded p-4 h-100">
+                <h2 class="h5 text-primary">Tecnologias</h2>
+
+                <ul class="mb-0">
+                    <li>ASP.NET MVC 5</li>
+                    <li>Entity Framework 6</li>
+                    <li>SQL Server</li>
+                    <li>Bootstrap</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="col-md-4">
+            <div class="bg-white border rounded p-4 h-100">
+                <h2 class="h5 text-primary">Banco de dados</h2>
+
+                <p class="mb-0">
+                    As informações são armazenadas no SQL Server e o site
+                    utiliza a conexão do banco publicado no Somee.
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <div class="mt-4">
+        @Html.ActionLink(
+            "Voltar ao início",
+            "Index",
+            "Home",
+            null,
+            new { @class = "btn btn-outline-primary" }
+        )
+    </div>
+</main>

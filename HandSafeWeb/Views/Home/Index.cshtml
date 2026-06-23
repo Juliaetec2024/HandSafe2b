@@ -1,0 +1,64 @@
+﻿@{
+    ViewBag.Title = "Página Inicial";
+}
+
+<main>
+    <section class="py-5 text-center">
+        <h1 class="display-4 fw-bold text-primary">HandSafe</h1>
+
+        <p class="lead">
+            Sistema de gerenciamento para uma mão robótica controlada
+            por luva, voltado à segurança do trabalho.
+        </p>
+
+        <div class="mt-4">
+            @Html.ActionLink(
+                "Acessar empresas",
+                "Index",
+                "Empresas",
+                null,
+                new { @class = "btn btn-primary btn-lg me-2" }
+            )
+
+            @Html.ActionLink(
+                "Acessar pessoas",
+                "Index",
+                "Pessoas",
+                null,
+                new { @class = "btn btn-outline-primary btn-lg" }
+            )
+        </div>
+    </section>
+
+    <section class="row mt-4">
+        <div class="col-md-4 mb-3">
+            <div class="border rounded p-4 h-100 bg-light">
+                <h2 class="h4">Empresas</h2>
+                <p>
+                    Cadastro das empresas responsáveis pela utilização
+                    da mão robótica HandSafe.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="border rounded p-4 h-100 bg-light">
+                <h2 class="h4">Entity Framework</h2>
+                <p>
+                    Acesso e gerenciamento dos registros armazenados
+                    no banco de dados SQL Server.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="border rounded p-4 h-100 bg-light">
+                <h2 class="h4">Segurança</h2>
+                <p>
+                    Organização das informações necessárias para uma
+                    operação industrial mais segura.
+                </p>
+            </div>
+        </div>
+    </section>
+</main>

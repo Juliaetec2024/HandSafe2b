@@ -1,0 +1,110 @@
+﻿@model HandSafeWeb.Models.Empresa
+
+@{
+    ViewBag.Title = "Editar empresa";
+}
+
+<header class="mb-4">
+    <h1 class="mb-1">Editar empresa</h1>
+    <p class="text-muted">
+        Atualize as informações cadastrais da empresa.
+    </p>
+</header>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(model => model.IdEmpresa)
+
+    <div class="form-horizontal">
+        @Html.ValidationSummary(
+            false,
+            "Verifique os campos abaixo:",
+            new { @class = "alert alert-danger" }
+        )
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.RazaoSocial, new { @class = "control-label" })
+            <div>
+                @Html.EditorFor(model => model.RazaoSocial, new { htmlAttributes = new { @class = "form-control", maxlength = "150" } })
+                @Html.ValidationMessageFor(model => model.RazaoSocial, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.NomeFantasia, new { @class = "control-label" })
+            <div>
+                @Html.EditorFor(model => model.NomeFantasia, new { htmlAttributes = new { @class = "form-control", maxlength = "100" } })
+                @Html.ValidationMessageFor(model => model.NomeFantasia, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Cnpj, new { @class = "control-label" })
+            <div>
+                @Html.EditorFor(model => model.Cnpj, new { htmlAttributes = new { @class = "form-control", maxlength = "18", placeholder = "00.000.000/0000-00" } })
+                @Html.ValidationMessageFor(model => model.Cnpj, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.RamoAtividade, new { @class = "control-label" })
+            <div>
+                @Html.EditorFor(model => model.RamoAtividade, new { htmlAttributes = new { @class = "form-control", maxlength = "100" } })
+                @Html.ValidationMessageFor(model => model.RamoAtividade, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Endereco, new { @class = "control-label" })
+            <div>
+                @Html.EditorFor(model => model.Endereco, new { htmlAttributes = new { @class = "form-control", maxlength = "200" } })
+                @Html.ValidationMessageFor(model => model.Endereco, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Cidade, new { @class = "control-label" })
+            <div>
+                @Html.EditorFor(model => model.Cidade, new { htmlAttributes = new { @class = "form-control", maxlength = "80" } })
+                @Html.ValidationMessageFor(model => model.Cidade, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Estado, new { @class = "control-label" })
+            <div>
+                @Html.EditorFor(model => model.Estado, new { htmlAttributes = new { @class = "form-control text-uppercase", maxlength = "2" } })
+                @Html.ValidationMessageFor(model => model.Estado, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Telefone, new { @class = "control-label" })
+            <div>
+                @Html.EditorFor(model => model.Telefone, new { htmlAttributes = new { @class = "form-control", maxlength = "15", placeholder = "(00) 00000-0000" } })
+                @Html.ValidationMessageFor(model => model.Telefone, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.EmailCorporativo, new { @class = "control-label" })
+            <div>
+                @Html.EditorFor(model => model.EmailCorporativo, new { htmlAttributes = new { @class = "form-control", maxlength = "150", type = "email" } })
+                @Html.ValidationMessageFor(model => model.EmailCorporativo, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-end gap-2 mt-4">
+            @Html.ActionLink("Cancelar", "Index", null, new { @class = "btn btn-outline-secondary" })
+
+            <button type="submit" class="btn btn-primary">
+                Salvar alterações
+            </button>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

@@ -1,0 +1,80 @@
+﻿@{
+    ViewBag.Title = "Contato";
+}
+
+<main aria-labelledby="tituloContato">
+    <header class="mb-4">
+        <span class="text-primary fw-bold">HANDSAFE</span>
+        <h1 id="tituloContato" class="mt-2">Contato</h1>
+
+        <p class="lead text-muted">
+            Projeto desenvolvido para o curso Técnico em Desenvolvimento
+            de Sistemas.
+        </p>
+    </header>
+
+    <div class="row g-4">
+        <section class="col-md-6">
+            <div class="bg-white border rounded p-4 h-100">
+                <h2 class="h4">Informações do projeto</h2>
+
+                <dl class="mt-4">
+                    <dt>Instituição</dt>
+                    <dd class="mb-3">
+                        Etec Fernando Prestes - Extensão FATEC
+                    </dd>
+
+                    <dt>Curso</dt>
+                    <dd class="mb-3">
+                        3º Desenvolvimento de Sistemas
+                    </dd>
+
+                    <dt>Localização</dt>
+                    <dd class="mb-3">
+                        Sorocaba - SP
+                    </dd>
+
+                    <dt>Tema</dt>
+                    <dd>
+                        Mão robótica controlada por luva voltada à
+                        segurança do trabalho
+                    </dd>
+                </dl>
+            </div>
+        </section>
+
+        <section class="col-md-6">
+            <div class="bg-white border rounded p-4 h-100">
+                <h2 class="h4">Equipe responsável</h2>
+
+                <ul class="list-group list-group-flush mt-3">
+                    <li class="list-group-item px-0">
+                        Larissa Sant'Ana de Souza
+                    </li>
+
+                    <li class="list-group-item px-0">
+                        Lana Martins Morii
+                    </li>
+
+                    <li class="list-group-item px-0">
+                        Júlia Araújo Bernardes
+                    </li>
+
+                    <li class="list-group-item px-0">
+                        Letícia Marques Padilha
+                    </li>
+                </ul>
+            </div>
+        </section>
+    </div>
+
+    <div class="mt-4">
+        @Html.ActionLink(
+            "Voltar ao início",
+            "Index",
+            "Home",
+            null,
+            new { @class = "btn btn-outline-primary" }
+        )
+    </div>
+</main>

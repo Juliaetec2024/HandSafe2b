@@ -1,0 +1,77 @@
+﻿@model HandSafeWeb.Models.Empresa
+
+@{
+    ViewBag.Title = "Detalhes da empresa";
+}
+
+<div class="d-flex justify-content-between align-items-start mb-4">
+    <header>
+        <span class="text-primary fw-bold">EMPRESA CADASTRADA</span>
+
+        <h1 class="mt-2 mb-1">
+            @Model.NomeFantasia
+        </h1>
+
+        <p class="text-muted mb-0">
+            Consulte as informações completas da empresa.
+        </p>
+    </header>
+
+    @Html.ActionLink(
+        "Editar empresa",
+        "Edit",
+        new { id = Model.IdEmpresa },
+        new { @class = "btn btn-primary" }
+    )
+</div>
+
+<section class="bg-white border rounded p-4">
+    <dl class="row mb-0">
+        <dt class="col-sm-4">Razão social</dt>
+        <dd class="col-sm-8">@Model.RazaoSocial</dd>
+
+        <dt class="col-sm-4">Nome fantasia</dt>
+        <dd class="col-sm-8">@Model.NomeFantasia</dd>
+
+        <dt class="col-sm-4">CNPJ</dt>
+        <dd class="col-sm-8">@Model.Cnpj</dd>
+
+        <dt class="col-sm-4">Ramo de atividade</dt>
+        <dd class="col-sm-8">@Model.RamoAtividade</dd>
+
+        <dt class="col-sm-4">Endereço</dt>
+        <dd class="col-sm-8">@Model.Endereco</dd>
+
+        <dt class="col-sm-4">Cidade</dt>
+        <dd class="col-sm-8">@Model.Cidade</dd>
+
+        <dt class="col-sm-4">Estado</dt>
+        <dd class="col-sm-8">@Model.Estado</dd>
+
+        <dt class="col-sm-4">Telefone</dt>
+        <dd class="col-sm-8">@Model.Telefone</dd>
+
+        <dt class="col-sm-4">E-mail corporativo</dt>
+        <dd class="col-sm-8">
+            <a href="mailto:@Model.EmailCorporativo">
+                @Model.EmailCorporativo
+            </a>
+        </dd>
+    </dl>
+</section>
+
+<div class="d-flex justify-content-end gap-2 mt-4">
+    @Html.ActionLink(
+        "Voltar para empresas",
+        "Index",
+        null,
+        new { @class = "btn btn-outline-secondary" }
+    )
+
+    @Html.ActionLink(
+        "Editar",
+        "Edit",
+        new { id = Model.IdEmpresa },
+        new { @class = "btn btn-primary" }
+    )
+</div>

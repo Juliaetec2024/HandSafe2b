@@ -1,0 +1,61 @@
+﻿@model HandSafeWeb.Models.Pessoa
+
+@{
+    ViewBag.Title = "Detalhes da pessoa";
+}
+
+<div class="d-flex justify-content-between align-items-start mb-4">
+    <header>
+        <span class="text-primary fw-bold">PESSOA CADASTRADA</span>
+
+        <h1 class="mt-2 mb-1">
+            @Model.Nome
+        </h1>
+
+        <p class="text-muted mb-0">
+            Consulte as informações cadastradas desta pessoa.
+        </p>
+    </header>
+
+    @Html.ActionLink(
+        "Editar pessoa",
+        "Edit",
+        new { id = Model.Codigo },
+        new { @class = "btn btn-primary" }
+    )
+</div>
+
+<section class="bg-white border rounded p-4">
+    <dl class="row mb-0">
+        <dt class="col-sm-4">Nome</dt>
+        <dd class="col-sm-8">@Model.Nome</dd>
+
+        <dt class="col-sm-4">Idade</dt>
+        <dd class="col-sm-8">
+            @if (Model.Idade.HasValue)
+            {
+                <span>@Model.Idade anos</span>
+            }
+            else
+            {
+                <span class="text-muted">Não informada</span>
+            }
+        </dd>
+    </dl>
+</section>
+
+<div class="d-flex justify-content-end gap-2 mt-4">
+    @Html.ActionLink(
+        "Voltar para pessoas",
+        "Index",
+        null,
+        new { @class = "btn btn-outline-secondary" }
+    )
+
+    @Html.ActionLink(
+        "Editar",
+        "Edit",
+        new { id = Model.Codigo },
+        new { @class = "btn btn-primary" }
+    )
+</div>

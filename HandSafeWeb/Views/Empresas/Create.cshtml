@@ -1,0 +1,296 @@
+﻿@model HandSafeWeb.Models.Empresa
+
+@{
+    ViewBag.Title = "Cadastrar empresa";
+}
+
+<header class="mb-4">
+    <h1 class="mb-1">Cadastrar empresa</h1>
+
+    <p class="text-muted">
+        Preencha os dados da empresa que utilizará o sistema HandSafe.
+    </p>
+</header>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        @Html.ValidationSummary(
+            false,
+            "Verifique os campos abaixo:",
+            new { @class = "alert alert-danger" }
+        )
+
+        <div class="form-group">
+            @Html.LabelFor(
+                model => model.RazaoSocial,
+                new { @class = "control-label" }
+            )
+
+            <div>
+                @Html.EditorFor(
+                    model => model.RazaoSocial,
+                    new
+                    {
+                        htmlAttributes = new
+                        {
+                            @class = "form-control",
+                            maxlength = "150",
+                            placeholder = "Razão social da empresa"
+                        }
+                    }
+                )
+
+                @Html.ValidationMessageFor(
+                    model => model.RazaoSocial,
+                    "",
+                    new { @class = "text-danger" }
+                )
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(
+                model => model.NomeFantasia,
+                new { @class = "control-label" }
+            )
+
+            <div>
+                @Html.EditorFor(
+                    model => model.NomeFantasia,
+                    new
+                    {
+                        htmlAttributes = new
+                        {
+                            @class = "form-control",
+                            maxlength = "100",
+                            placeholder = "Nome fantasia"
+                        }
+                    }
+                )
+
+                @Html.ValidationMessageFor(
+                    model => model.NomeFantasia,
+                    "",
+                    new { @class = "text-danger" }
+                )
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(
+                model => model.Cnpj,
+                new { @class = "control-label" }
+            )
+
+            <div>
+                @Html.EditorFor(
+                    model => model.Cnpj,
+                    new
+                    {
+                        htmlAttributes = new
+                        {
+                            @class = "form-control",
+                            maxlength = "18",
+                            placeholder = "00.000.000/0000-00"
+                        }
+                    }
+                )
+
+                @Html.ValidationMessageFor(
+                    model => model.Cnpj,
+                    "",
+                    new { @class = "text-danger" }
+                )
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(
+                model => model.RamoAtividade,
+                new { @class = "control-label" }
+            )
+
+            <div>
+                @Html.EditorFor(
+                    model => model.RamoAtividade,
+                    new
+                    {
+                        htmlAttributes = new
+                        {
+                            @class = "form-control",
+                            maxlength = "100",
+                            placeholder = "Ex.: Segurança do trabalho"
+                        }
+                    }
+                )
+
+                @Html.ValidationMessageFor(
+                    model => model.RamoAtividade,
+                    "",
+                    new { @class = "text-danger" }
+                )
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(
+                model => model.Endereco,
+                new { @class = "control-label" }
+            )
+
+            <div>
+                @Html.EditorFor(
+                    model => model.Endereco,
+                    new
+                    {
+                        htmlAttributes = new
+                        {
+                            @class = "form-control",
+                            maxlength = "200",
+                            placeholder = "Rua, número e complemento"
+                        }
+                    }
+                )
+
+                @Html.ValidationMessageFor(
+                    model => model.Endereco,
+                    "",
+                    new { @class = "text-danger" }
+                )
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(
+                model => model.Cidade,
+                new { @class = "control-label" }
+            )
+
+            <div>
+                @Html.EditorFor(
+                    model => model.Cidade,
+                    new
+                    {
+                        htmlAttributes = new
+                        {
+                            @class = "form-control",
+                            maxlength = "80",
+                            placeholder = "Cidade"
+                        }
+                    }
+                )
+
+                @Html.ValidationMessageFor(
+                    model => model.Cidade,
+                    "",
+                    new { @class = "text-danger" }
+                )
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(
+                model => model.Estado,
+                new { @class = "control-label" }
+            )
+
+            <div>
+                @Html.EditorFor(
+                    model => model.Estado,
+                    new
+                    {
+                        htmlAttributes = new
+                        {
+                            @class = "form-control text-uppercase",
+                            maxlength = "2",
+                            placeholder = "SP"
+                        }
+                    }
+                )
+
+                @Html.ValidationMessageFor(
+                    model => model.Estado,
+                    "",
+                    new { @class = "text-danger" }
+                )
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(
+                model => model.Telefone,
+                new { @class = "control-label" }
+            )
+
+            <div>
+                @Html.EditorFor(
+                    model => model.Telefone,
+                    new
+                    {
+                        htmlAttributes = new
+                        {
+                            @class = "form-control",
+                            maxlength = "15",
+                            placeholder = "(00) 00000-0000"
+                        }
+                    }
+                )
+
+                @Html.ValidationMessageFor(
+                    model => model.Telefone,
+                    "",
+                    new { @class = "text-danger" }
+                )
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(
+                model => model.EmailCorporativo,
+                new { @class = "control-label" }
+            )
+
+            <div>
+                @Html.EditorFor(
+                    model => model.EmailCorporativo,
+                    new
+                    {
+                        htmlAttributes = new
+                        {
+                            @class = "form-control",
+                            maxlength = "150",
+                            type = "email",
+                            placeholder = "contato@empresa.com.br"
+                        }
+                    }
+                )
+
+                @Html.ValidationMessageFor(
+                    model => model.EmailCorporativo,
+                    "",
+                    new { @class = "text-danger" }
+                )
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-end gap-2 mt-4">
+            @Html.ActionLink(
+                "Cancelar",
+                "Index",
+                null,
+                new { @class = "btn btn-outline-secondary" }
+            )
+
+            <button type="submit" class="btn btn-success">
+                Cadastrar empresa
+            </button>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

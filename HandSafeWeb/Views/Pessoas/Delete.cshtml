@@ -1,0 +1,56 @@
+﻿@model HandSafeWeb.Models.Pessoa
+
+@{
+    ViewBag.Title = "Excluir pessoa";
+}
+
+<header class="mb-4">
+    <h1 class="mb-1">Excluir pessoa</h1>
+
+    <p class="text-muted">
+        Confira as informações antes de confirmar a exclusão.
+    </p>
+</header>
+
+<section class="bg-white border rounded p-4">
+    <div class="alert alert-danger" role="alert">
+        <strong>Atenção:</strong>
+        esta ação excluirá definitivamente o cadastro de
+        <strong>@Model.Nome</strong>.
+    </div>
+
+    <dl class="row mt-4">
+        <dt class="col-sm-4">Nome</dt>
+        <dd class="col-sm-8">@Model.Nome</dd>
+
+        <dt class="col-sm-4">Idade</dt>
+        <dd class="col-sm-8">
+            @if (Model.Idade.HasValue)
+            {
+                <span>@Model.Idade anos</span>
+            }
+            else
+            {
+                <span class="text-muted">Não informada</span>
+            }
+        </dd>
+    </dl>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="d-flex justify-content-end gap-2 mt-4">
+            @Html.ActionLink(
+                "Cancelar",
+                "Index",
+                null,
+                new { @class = "btn btn-outline-secondary" }
+            )
+
+            <button type="submit" class="btn btn-danger">
+                Excluir definitivamente
+            </button>
+        </div>
+    }
+</section>

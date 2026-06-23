@@ -1,0 +1,86 @@
+﻿@model IEnumerable<HandSafeWeb.Models.Empresa>
+
+@{
+    ViewBag.Title = "Empresas";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="mb-1">Empresas</h1>
+        <p class="text-muted mb-0">
+            Gerencie as empresas cadastradas no HandSafe.
+        </p>
+    </div>
+
+    @Html.ActionLink(
+        "Cadastrar empresa",
+        "Create",
+        null,
+        new { @class = "btn btn-success" }
+    )
+</div>
+
+<div class="table-responsive">
+    <table class="table table-hover align-middle">
+        <thead>
+            <tr>
+                <th>Razão social</th>
+                <th>Nome fantasia</th>
+                <th>CNPJ</th>
+                <th>Ramo de atividade</th>
+                <th>Cidade</th>
+                <th>Estado</th>
+                <th>Telefone</th>
+                <th>E-mail</th>
+                <th>Endereço</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.RazaoSocial</td>
+
+                    <td>
+                        <strong>@item.NomeFantasia</strong>
+                    </td>
+
+                    <td class="text-nowrap">@item.Cnpj</td>
+                    <td>@item.RamoAtividade</td>
+                    <td>@item.Cidade</td>
+                    <td>@item.Estado</td>
+                    <td class="text-nowrap">@item.Telefone</td>
+                    <td>@item.EmailCorporativo</td>
+                    <td>@item.Endereco</td>
+
+                    <td>
+                        <div class="d-flex gap-2 flex-wrap">
+                            @Html.ActionLink(
+                                "Detalhes",
+                                "Details",
+                                new { id = item.IdEmpresa },
+                                new { @class = "btn btn-sm btn-outline-secondary" }
+                            )
+
+                            @Html.ActionLink(
+                                "Editar",
+                                "Edit",
+                                new { id = item.IdEmpresa },
+                                new { @class = "btn btn-sm btn-outline-primary" }
+                            )
+
+                            @Html.ActionLink(
+                                "Excluir",
+                                "Delete",
+                                new { id = item.IdEmpresa },
+                                new { @class = "btn btn-sm btn-outline-danger" }
+                            )
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
